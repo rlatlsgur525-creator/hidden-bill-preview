@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; worker-src blob: https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src https://cdnjs.cloudflare.com https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
+<title>숨은 병원비 찾기 · 김신혁 FP</title>
+<meta name="description" content="3년 안에 낸 병원비 중 아직 청구하지 않은 실손 보험금이 있는지, 건강e음 진료 내역으로 직접 확인해 보세요.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#F2F4F6; --card:#fff; --ink:#191F28; --sub:#4E5968; --line:#E5E8EB; --fill:#F2F4F6;
+  --navy:#14284B; --navy-soft:#E9EEF6; --yel:#FFD43B;
+  --err:#B02456; --err-soft:#FDECF2; --ok:#1e6b45; --ok-soft:#E8F5EE; --deep:#0d1b35; --deep-ink:#c9d3e6;
+  --r:20px; --rb:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:20px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--navy)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px;box-shadow:0 0 0 7px var(--navy)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+p{margin:0}
+
+/* 설계사 지정 문구 + 고정 헤더 */
+.agent{margin:0;padding:8px 20px;background:var(--card);border-bottom:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--sub);text-align:center}
+.top{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+.top .wrap{flex-direction:row;align-items:center;justify-content:space-between;min-height:60px;padding:8px 20px}
+.top .brand img{display:block;height:28px;width:auto}
+.top .pill{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--navy-soft);color:var(--navy);font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
+
+/* 구역 */
+.sec{padding:24px 20px}
+section[id],section[aria-labelledby]{scroll-margin-top:64px}
+.hero{background:var(--card);padding:20px 20px 32px}
+.hero .wrap{gap:20px}
+h1{font-size:28px;line-height:1.4;font-weight:800;letter-spacing:-0.03em;color:var(--ink);margin:0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--navy)}
+.step{font-size:15px;font-weight:700;color:var(--navy);margin:0 0 4px}
+h2{font-size:22px;line-height:1.4;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:0;text-wrap:balance}
+h2[tabindex]:focus{outline:none;box-shadow:none}
+.head{padding:0 4px;display:flex;flex-direction:column;gap:4px}
+.lead{color:var(--sub);font-size:17px}
+h3{font-size:20px;font-weight:700;margin:0}
+.card{background:var(--card);border-radius:var(--r);padding:24px 20px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--sub)}
+.small{font-size:17px}
+.hint{font-size:15px;color:var(--sub)}
+
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:flex;flex-direction:column;gap:16px}
+ol.steps li{counter-increment:s;position:relative;padding-left:44px;min-height:32px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--navy-soft);color:var(--navy);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+ol.steps b{font-weight:700;color:var(--navy)}
+.pc{background:var(--fill);border-radius:var(--rb);padding:16px;display:flex;flex-direction:column;gap:8px}
+.pc-t{font-weight:700;font-size:17px;color:var(--ink)}
+.pc ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.pc b,.hint b{font-weight:700;color:var(--navy)}
+.pc video.guide{margin:4px auto}
+
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;padding:12px 20px;border-radius:var(--rb);border:0;background:var(--yel);color:var(--navy);font:inherit;font-size:20px;font-weight:700;line-height:1.3;cursor:pointer;text-align:center;text-decoration:none}
+.btn:disabled{background:var(--fill);color:#6B7684;cursor:not-allowed}
+.btn.line{background:var(--navy-soft);color:var(--navy)}
+.file-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.file-pick input:focus-visible + .btn{outline:3px solid var(--yel);outline-offset:2px;box-shadow:0 0 0 7px var(--navy)}
+.file-name{font-size:15px;color:var(--sub);margin-top:-8px;min-height:1.5em}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label,.legend{font-weight:700;font-size:17px;color:var(--ink)}
+input[type=text],input[type=tel],input[type=password]{width:100%;min-height:56px;padding:12px 16px;border:0;border-radius:var(--rb);font:inherit;font-size:20px;background:var(--fill);color:var(--ink)}
+input[type=text]:focus,input[type=tel]:focus,input[type=password]:focus{box-shadow:inset 0 0 0 2px var(--navy);outline:none}
+input::placeholder{color:#6B7684}
+input[aria-invalid=true]{box-shadow:inset 0 0 0 2px var(--err)}
+.err-text{color:var(--err);font-size:15px;font-weight:600}
+.status{font-size:17px;font-weight:600;min-height:1.6em}
+.status:empty{display:none}
+.status.err{color:var(--err);background:var(--err-soft);padding:12px 16px;border-radius:12px}
+.status.ok{color:var(--ok);background:var(--ok-soft);padding:12px 16px;border-radius:12px}
+.safe{display:flex;gap:8px;align-items:flex-start;background:var(--fill);border-radius:var(--rb);padding:16px;font-size:17px;font-weight:600;color:var(--ink)}
+.safe svg{flex:none;margin-top:4px;color:var(--navy)}
+
+.gens{display:grid;grid-template-columns:1fr;gap:8px;margin:0;padding:0;border:0;min-width:0}
+.gen{position:relative}
+.gen input{position:absolute;opacity:0;width:1px;height:1px}
+.gen span{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:12px 20px;border-radius:var(--rb);background:var(--card);cursor:pointer;box-shadow:inset 0 0 0 2px transparent}
+.gen span b{font-size:20px;font-weight:700;color:var(--ink)}
+.gen span small{font-size:15px;color:var(--sub)}
+.gen input:checked + span{box-shadow:inset 0 0 0 2px var(--navy);background:var(--navy-soft)}
+.gen input:checked + span b{color:var(--navy)}
+.gen input:checked + span b::after{content:"  선택됨";font-size:13px;font-weight:700;color:var(--navy)}
+.gen input:focus-visible + span{outline:3px solid var(--yel);outline-offset:2px}
+
+.result-head{font-size:17px;font-weight:600;color:var(--sub);text-align:center}
+.amount{font-size:48px;line-height:1.2;font-weight:800;letter-spacing:-0.04em;color:var(--navy);margin:-8px 0 0;text-align:center;font-variant-numeric:tabular-nums}
+.amount .unit{font-size:22px;font-weight:600;color:var(--sub);letter-spacing:0;margin-left:2px}
+.caveat{background:var(--err-soft);padding:12px 16px;border-radius:12px;font-size:15px;font-weight:600;color:var(--ink)}
+ul.facts{margin:0;padding-left:20px;font-size:15px;color:var(--sub);display:flex;flex-direction:column;gap:4px}
+video.guide{display:block;width:100%;max-width:280px;margin:0 auto;border-radius:var(--rb);background:#222;aspect-ratio:406/720}
+tr.calc td{padding-top:0;border-top:0;font-size:15px;color:var(--sub)}
+.calc-box{background:var(--fill);border-radius:10px;padding:8px 12px;line-height:1.5}
+.calc-sum{background:var(--fill);border-radius:var(--rb);padding:16px;line-height:1.7;font-size:17px;font-variant-numeric:tabular-nums}
+.calc-sum b{color:var(--ink)}
+.tbl{overflow-x:auto;border-radius:var(--rb);background:var(--fill)}
+table{border-collapse:collapse;width:100%;font-size:15px;overflow-wrap:normal;word-break:keep-all}
+caption{text-align:left;font-weight:700;font-size:17px;color:var(--ink);padding:16px 12px 8px}
+th,td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--sub);white-space:nowrap;font-size:13px}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td small{font-size:13px}
+.nw{white-space:nowrap}
+details summary{cursor:pointer;font-weight:700;color:var(--navy);min-height:48px;display:flex;align-items:center;font-size:17px}
+details > * + *{margin-top:8px}
+
+/* 첫 화면 */
+.hero-img{margin:0;display:flex;flex-direction:column;gap:8px}
+.hero-img img{display:block;width:100%;height:auto;border-radius:var(--r)}
+.hero-img figcaption{font-size:13px;text-align:right}
+.hero-img figcaption a{color:var(--sub);display:inline-block;min-height:24px}
+.stat{font-size:17px;color:var(--sub);line-height:1.5}
+.stat b{display:block;font-size:28px;font-weight:800;color:var(--navy);letter-spacing:-0.03em;margin:4px 0}
+.stat small{display:block;margin-top:8px;font-size:13px;color:var(--sub)}
+.stat small a{color:var(--sub)}
+.sample{background:var(--fill);border-radius:var(--r);padding:24px 20px;display:flex;flex-direction:column;gap:16px}
+.sample-tag{align-self:flex-start;background:var(--card);color:var(--sub);font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px}
+.sample-lead{font-size:17px;font-weight:700;color:var(--ink);margin:-8px 0 0}
+.sample .amount{font-size:40px}
+.sample .calc-sum{background:var(--card);font-size:15px}
+.kv{list-style:none;margin:0;padding:8px 16px;background:var(--card);border-radius:var(--rb);font-size:15px;font-variant-numeric:tabular-nums}
+.kv li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.kv li:last-child{border-bottom:0}
+.kv .k{color:var(--sub)}
+.kv .v{font-weight:600;white-space:nowrap}
+.kv-cap{font-size:15px;font-weight:700;margin:0 0 -8px 4px}
+.sample-note{font-size:13px;color:var(--sub);line-height:1.55}
+
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:0;margin:0;padding:0;min-width:0}
+.times label{position:relative}
+.times input{position:absolute;opacity:0;width:1px;height:1px}
+.times span{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:var(--rb);background:var(--fill);font-weight:600;color:var(--ink);cursor:pointer}
+.times input:checked + span{background:var(--navy);color:#fff}
+.times input:focus-visible + span{outline:3px solid var(--yel);outline-offset:2px;box-shadow:0 0 0 7px var(--navy)}
+.consent{display:flex;gap:12px;align-items:flex-start;min-height:48px}
+.consent input{width:26px;height:26px;margin:2px 0 0;flex:none;accent-color:var(--navy)}
+.consent label{font-weight:600;font-size:17px}
+.consent-detail{margin-top:-12px;font-size:15px;color:var(--sub)}
+.consent-detail summary{font-size:15px;min-height:44px}
+.consent-detail dl{margin:0;display:grid;grid-template-columns:5.5em 1fr;gap:4px 8px;background:var(--fill);border-radius:12px;padding:12px}
+.consent-detail dt{font-weight:700}
+.consent-detail dd{margin:0;color:var(--ink)}
+.done{background:var(--ok-soft);border-radius:var(--rb);padding:20px;font-size:20px;font-weight:700;color:var(--ok)}
+.done.test{background:var(--fill);color:var(--ink);font-weight:600}
+
+/* 맨 아래 필수 안내 */
+.deep{background:var(--deep);color:var(--deep-ink);padding:32px 20px 28px}
+.notice{font-size:15px;line-height:1.7;display:flex;flex-direction:column;gap:12px}
+.notice .claim{font-weight:700;color:#fff;font-size:17px}
+footer{margin-top:16px;padding-top:8px;border-top:1px solid #2a3b5c;font-size:15px}
+footer a{display:inline-block;min-height:44px;padding:10px 0;color:var(--yel)}
+@media (min-width:600px){
+  .gens{grid-template-columns:1fr 1fr}
+  .gens .gen-unknown{grid-column:1 / -1}
+}
+</style>
+</head>
+<body>
+<p class="agent">메트라이프금융서비스(주) 보험대리점등록번호 제2016058021호 티에이지점 김신혁FP(20250120001250)</p>
+<div class="top">
+  <div class="wrap">
+    <span class="brand"><img src="media/logo_full.svg" alt="숨은 병원비 찾기" width="220" height="28"></span>
+    <a class="pill" href="#h-form">상담 신청</a>
+  </div>
+</div>
+<main>
+  <header class="hero"><div class="wrap">
+    <h1 class="sr">아직 청구하지 않은 실손 보험금이 있는지 직접 찾아보세요</h1>
+    <figure class="hero-img">
+      <img src="media/hero.png" width="1080" height="1411" alt="아직 청구하지 않은 실손 보험금이 있는지 직접 찾아보세요. 최근 3년(2024~2026년)간 청구되지 않은 실손보험금 최대 1조원 규모 추정. 출처: 금융위원회 보도자료(2026.11.19), 「지난 3년간 실손보험금, 실손24를 통해 청구」">
+      <figcaption><a href="https://www.fsc.go.kr/no010101/88173" target="_blank" rel="noopener">출처 원문 보기 (금융위원회 보도자료)</a></figcaption>
+    </figure>
+    <a class="btn" href="#h-get">내 병원비 찾아보기</a>
+
+    <section class="sample" aria-labelledby="h-sample">
+      <p class="sample-tag">예시 화면</p>
+      <h2 id="h-sample" class="sample-lead">PDF를 올리면 이렇게 보여 드려요</h2>
+      <p class="result-head">청구 가능성이 있는 예상 금액</p>
+      <p class="amount">약 842,400<span class="unit">원</span></p>
+      <p class="calc-sum">최근 3년 진료 37건에서 낸 돈 <b>1,027,400원</b><br>− 공제(건당 5,000원) <b>185,000원</b><br>= 예상 <b>842,400원</b></p>
+      <p class="kv-cap">병원별 요약</p>
+      <ul class="kv">
+        <li><span class="k">○○병원 · 3건</span><span class="v">294,700원</span></li>
+        <li><span class="k">○○병원 · 11건</span><span class="v">273,600원</span></li>
+        <li><span class="k">○○약국 · 4건</span><span class="v">107,500원</span></li>
+        <li><span class="k">○○병원 · 1건</span><span class="v">81,800원</span></li>
+        <li><span class="k">그 밖의 병원·약국 14곳 · 18건</span><span class="v">84,800원</span></li>
+      </ul>
+      <p class="sample-note">1세대 실손(통원 공제 5,000원) 가입자의 실제 진료 내역으로 계산한 예시입니다. 이름과 병원명은 가렸습니다. 가입 시기와 진료 내역에 따라 결과는 다르며, 확정 금액이 아닙니다.</p>
+    </section>
+  </div></header>
+
+  <!-- 1. 자료 받는 법 -->
+  <section class="sec" aria-labelledby="h-get"><div class="wrap">
+    <div class="head"><p class="step">1단계</p><h2 id="h-get">진료 내역 PDF 받기</h2></div>
+    <div class="card">
+      <p class="pc-t">컴퓨터로 받는 방법</p>
+      <ol class="steps">
+        <li><a href="https://www.hira.or.kr/main.do" target="_blank" rel="noopener"><b>건강보험심사평가원 홈페이지</b></a>에서 <b>내 진료정보 열람</b>을 눌러요.</li>
+        <li>화면 아래 <b>‘내 진료정보 열람’ 조회하기</b>를 눌러요.</li>
+        <li>본인인증을 하고 <b>필수 항목</b>에 체크해요.</li>
+        <li><b>상병항목 표시</b>와 <b>민감상병 표시</b>에 체크하고, 대상기간 <b>5년</b>을 눌러 조회해요.</li>
+        <li><b>기본진료내역</b> 탭에서 <b>전체 다운로드</b>를 눌러요.</li>
+      </ol>
+      <p class="hint">PDF에 비밀번호가 걸려 있으면 <b>생년월일 8자리</b>예요. <span class="nw">(예: 19650312)</span></p>
+      <div class="pc">
+        <p class="pc-t">휴대폰 앱으로 받을 때</p>
+        <video class="guide" src="media/guide.mp4" poster="media/guide_poster.jpg" controls playsinline muted preload="none" aria-label="건강e음 앱에서 진료 내역을 저장하는 화면 안내 영상 (17초)"></video>
+        <ul>
+          <li><b>건강e음</b> 앱에서 <b>내 진료정보 열람</b>을 열고 안내에 동의해요.</li>
+          <li>조회 기간을 <b>가장 길게</b> 골라 조회해요.</li>
+          <li><b>기본진료</b> 탭에서 <b>다운로드</b>를 눌러요.</li>
+        </ul>
+        <p class="hint">앱 버전에 따라 메뉴 이름이 조금 다를 수 있어요.</p>
+      </div>
+    </div>
+    <p class="safe">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 10V8a6 6 0 1 1 12 0v2M5 10h14v11H5z"/></svg>
+      <span>올린 자료와 비밀번호는 이 휴대폰(컴퓨터) 밖으로 나가지 않아요.</span>
+    </p>
+  </div></section>
+
+  <!-- 2. PDF 올리기 -->
+  <section class="sec" aria-labelledby="h-up"><div class="wrap">
+    <div class="head"><p class="step">2단계</p><h2 id="h-up">PDF 올리기</h2></div>
+    <div class="card">
+      <div class="file-pick">
+        <input id="file" type="file" accept="application/pdf,.pdf" aria-describedby="file-name">
+        <label for="file" class="btn line" id="file-btn">PDF 파일 고르기</label>
+      </div>
+      <p class="file-name" id="file-name">건강e음에서 받은 PDF 원본만 읽을 수 있어요.</p>
+      <div class="field">
+        <label for="pw">PDF 비밀번호</label>
+        <input id="pw" type="password" inputmode="numeric" placeholder="생년월일 8자리" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="pw-hint">
+        <p class="hint" id="pw-hint">읽고 나면 칸이 바로 지워져요.</p>
+      </div>
+      <button type="button" class="btn" id="read" disabled>내 진료 내역 읽기</button>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </div>
+  </div></section>
+
+  <!-- 3. 가입 시기 -->
+  <section class="sec" aria-labelledby="h-gen" id="sec-gen" hidden><div class="wrap">
+    <div class="head"><p class="step">3단계</p><h2 id="h-gen" tabindex="-1">실손보험 가입 시기 고르기</h2>
+    <p class="lead">가입 시기마다 본인 부담 금액이 달라요. 모르시면 ‘모르겠어요’를 고르세요.</p></div>
+    <fieldset class="gens" id="gens">
+      <legend class="sr">실손보험 가입 시기</legend>
+    </fieldset>
+  </div></section>
+
+  <!-- 4. 결과 -->
+  <section class="sec" aria-labelledby="h-res" id="sec-res" hidden><div class="wrap">
+    <div class="head"><p class="step">4단계</p><h2 id="h-res" tabindex="-1">확인 결과</h2></div>
+    <div class="card" id="res" aria-live="polite"></div>
+  </div></section>
+
+  <!-- 청구 진행 안내 -->
+  <section class="sec" aria-labelledby="h-claim" id="sec-claim" hidden><div class="wrap">
+    <div class="head"><h2 id="h-claim" tabindex="-1">청구 진행 안내 절차</h2>
+    <p class="lead">보험금 청구는 가입하신 보험회사에 본인이 직접 해요. 편한 방법을 고르세요.</p></div>
+    <div class="card">
+      <h3>① 직접 청구하기</h3>
+      <ol class="steps">
+        <li><b>실손24</b> 앱이나 가입한 <b>보험회사 앱·홈페이지</b>를 열어요.</li>
+        <li>실손24에 참여한 병원·약국은 서류 없이 바로 보낼 수 있어요.</li>
+        <li>그 밖의 곳은 진료비 영수증·세부내역서를 받아 사진으로 올려요.</li>
+      </ol>
+      <p class="hint">서류 발급 비용은 병원마다 달라요. 발급을 대신해 주는 앱·업체는 수수료가 따로 붙을 수 있어요.</p>
+    </div>
+    <div class="card">
+      <h3>② 담당 전문가에게 안내받기</h3>
+      <p>필요한 서류와 청구 순서를 알려 드려요. 준비하신 서류를 보험회사에 전달하는 일도 도와 드려요.</p>
+      <a class="btn line" href="#h-form">안내 상담 신청</a>
+    </div>
+  </div></section>
+
+  <!-- 실손 말고도 -->
+  <section class="sec" aria-labelledby="h-more"><div class="wrap">
+    <div class="card">
+      <h2 id="h-more">실손 말고도 확인해 볼 것</h2>
+      <p>수술비, 입원일당, 진단비는 실손과 따로 정해진 보장이에요. 가입한 보험마다 달라요.</p>
+      <p>같은 진료로 따로 청구할 수 있는 항목이 있는지는 가입 내용을 봐야 알 수 있어요. 상담에서 함께 확인해 볼 수 있어요.</p>
+    </div>
+  </div></section>
+
+  <!-- 상담 신청 -->
+  <section class="sec" aria-labelledby="h-form"><div class="wrap">
+    <div class="head"><h2 id="h-form">상담 신청</h2>
+    <p class="lead">진료 내역과 계산 결과는 보내지 않아요. 아래 세 가지만 받아요.</p></div>
+    <div class="card" id="form-card">
+      <form id="form" novalidate style="display:flex;flex-direction:column;gap:20px">
+        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>웹사이트<input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <div class="field">
+          <label for="name">이름</label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="20" required aria-describedby="name-err">
+          <p class="err-text" id="name-err" hidden>이름을 적어 주세요.</p>
+        </div>
+        <div class="field">
+          <label for="phone">휴대폰 번호</label>
+          <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-1234-5678" required aria-describedby="phone-err">
+          <p class="err-text" id="phone-err" hidden>010-1234-5678처럼 적어 주세요.</p>
+        </div>
+        <div class="field">
+          <span class="legend" id="time-label">연락 편한 시간</span>
+          <fieldset class="times" aria-labelledby="time-label" aria-describedby="time-err">
+            <label><input type="radio" name="time" value="오전"><span>오전</span></label>
+            <label><input type="radio" name="time" value="오후"><span>오후</span></label>
+            <label><input type="radio" name="time" value="저녁"><span>저녁</span></label>
+          </fieldset>
+          <p class="err-text" id="time-err" hidden>연락 편한 시간을 골라 주세요.</p>
+        </div>
+
+        <div class="consent">
+          <input type="checkbox" id="agree" aria-describedby="agree-err">
+          <label for="agree">[필수] 개인정보 수집·이용에 동의합니다</label>
+        </div>
+        <details class="consent-detail">
+          <summary>동의 내용 보기</summary>
+          <dl>
+            <dt>수집 주체</dt><dd>김신혁 FP</dd>
+            <dt>이용 목적</dt><dd>보험금 청구 안내 및 보험 점검 상담 연락</dd>
+            <dt>수집 항목</dt><dd>이름, 휴대폰 번호, 연락 희망 시간</dd>
+            <dt>보유 기간</dt><dd>신청일로부터 6개월 (이후 파기)</dd>
+            <dt>거부 권리</dt><dd>동의하지 않으실 수 있습니다. 동의하지 않으시면 상담 신청을 할 수 없습니다.</dd>
+          </dl>
+          <p>진료 내역 등 건강 정보는 받지 않습니다. <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p>
+        </details>
+        <p class="err-text" id="agree-err" hidden>개인정보 수집·이용에 동의해 주셔야 신청할 수 있어요.</p>
+
+        <div class="consent">
+          <input type="checkbox" id="agree3">
+          <label for="agree3">[선택] 개인정보 제3자 제공에 동의합니다</label>
+        </div>
+        <details class="consent-detail">
+          <summary>동의 내용 보기</summary>
+          <dl>
+            <dt>제공받는 자</dt><dd>메트라이프금융서비스(주) 소속 보험설계사</dd>
+            <dt>제공 목적</dt><dd>보험금 청구 안내 및 보험 상담 연락</dd>
+            <dt>제공 항목</dt><dd>이름, 휴대폰 번호, 연락 희망 시간</dd>
+            <dt>보유 기간</dt><dd>제공받은 날로부터 6개월 (이후 파기)</dd>
+            <dt>거부 권리</dt><dd>동의하지 않으셔도 상담 신청은 그대로 됩니다. 이 경우 김신혁 FP만 연락드립니다.</dd>
+          </dl>
+        </details>
+
+        <button type="submit" class="btn" id="send">상담 신청하기</button>
+        <div class="status" id="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div></section>
+
+  <!-- 필수 안내 -->
+  <div class="deep"><div class="wrap">
+  <section class="notice" aria-label="꼭 읽어 주세요">
+    <p class="claim">보험금 청구는 가입하신 보험회사에 직접 하셔야 합니다. 이 페이지는 청구를 대신하지 않습니다.</p>
+    <p>보험계약자가 기존 보험계약을 해지하고 새로운 보험계약을 체결하는 과정에서 ① 질병이력, 연령증가 등으로 가입이 거절되거나 보험료가 인상될 수 있습니다. ② 가입 상품에 따라 새로운 보험금 지급 제한기간 적용 및 보장제한 등 기타 불이익이 발생할 수 있습니다.</p>
+    <p>상기 내용은 보험설계사의 의견이며, 계약체결에 따른 이익 또는 손실은 보험계약자 등에게 귀속됩니다.</p>
+    <p>보험사 및 상품별로 상이할 수 있으므로, 관련한 세부사항은 반드시 해당 약관을 참조하시기 바랍니다.</p>
+    <p>메트라이프금융서비스(주) 보험대리점등록번호 제2016058021호 티에이지점 김신혁FP(20250120001250)</p>
+    <p>본 광고는 광고심의 기준을 준수하였으며, 유효기간은 심의일로부터 1년입니다. 광고심의필-MFS광고심의필2612-xx(2026.12.xx~2027.12.xx)</p>
+  </section>
+  <footer><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></footer>
+  </div></div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="claimcalc.js"></script>
+<script>
+'use strict';
+// 상담 접수 엔드포인트 (Apps Script 웹 앱 URL). 비어 있으면 시험 모드: 전송하지 않는다
+// Apps Script 웹 앱 주소 (work/intake/19_사이트접수_카톡알림.md 3번). 비어 있으면 시험 모드
+const INTAKE_URL = '';
+
+const $ = id => document.getElementById(id);
+const PDF_OK = typeof pdfjsLib !== 'undefined';
+if (PDF_OK) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const won = n => Math.round(n / 100) * 100;
+const fmtWon = n => won(n).toLocaleString('ko-KR');
+
+/* ===== 파서: pdf_test.html에서 그대로 옮김 (실제 건강e음 PDF 35건 검증됨). 고치지 말 것 ===== */
+const num = s => { const v = String(s).replace(/[,원\s]/g,''); return /^\d+$/.test(v) ? +v : null; };
+const DATE = /(\d{4})[.\-/](\d{2})[.\-/](\d{2})/;
+const CODE = /^[A-Z]{1,2}\d{2,4}[A-Z0-9]*$/;
+const HEADER = /순번|진료시작일|혜택받은|주상병|건강보험/;
+
+function toLines(items, page){
+  const rows = [];
+  for (const it of items) {
+    const s = it.str; if (!s || !s.trim()) continue;
+    const t = it.transform, x = t[4], y = t[5];
+    const fs = Math.hypot(t[2], t[3]) || it.height || 10;
+    const w = it.width || fs * s.length * 0.6;
+    let r = rows.find(r => Math.abs(r.y - y) < fs * 0.4);
+    if (!r) { r = {y, fs, parts: []}; rows.push(r); }
+    r.parts.push({x, x1: x + w, s: s.trim()});
+  }
+  rows.sort((a,b) => b.y - a.y);
+  return rows.map(r => {
+    r.parts.sort((a,b) => a.x - b.x);
+    const cells = [];
+    for (const q of r.parts) {
+      const c = cells[cells.length - 1];
+      if (c && q.x - c.x1 < r.fs * 0.6) { c.s += (q.x - c.x1 > r.fs * 0.2 ? ' ' : '') + q.s; c.x1 = Math.max(c.x1, q.x1); }
+      else cells.push({x0: q.x, x1: q.x1, s: q.s});
+    }
+    return {page, y: r.y, fs: r.fs, cells, parts: r.parts};
+  });
+}
+
+function parse(lines){
+  const recs = [];
+  for (const l of lines) if (l.cells.some(c => DATE.test(c.s))) recs.push({line: l, ext: []});
+  for (const l of lines) {
+    if (l.cells.some(c => DATE.test(c.s)) || HEADER.test(l.cells.map(c => c.s).join(''))) continue;
+    let best = null, bd = Infinity;
+    for (const r of recs) { if (r.line.page !== l.page) continue; const d = Math.abs(r.line.y - l.y); if (d < bd) { bd = d; best = r; } }
+    if (best && bd <= best.line.fs * 2.6) best.ext.push(l);
+  }
+  const colsByPage = {};
+  for (const r of recs) {
+    const iv = (colsByPage[r.line.page] ||= []);
+    for (const l of [r.line, ...r.ext]) for (const q of l.parts) iv.push([q.x, q.x1]);
+  }
+  for (const pg in colsByPage) {
+    const iv = colsByPage[pg].sort((a,b) => a[0] - b[0]), cols = [];
+    const tol = 1.5;
+    for (const [x0, x1] of iv) { const c = cols[cols.length - 1]; if (c && x0 <= c[1] + tol) c[1] = Math.max(c[1], x1); else cols.push([x0, x1]); }
+    colsByPage[pg] = cols;
+  }
+  return recs.map(r => {
+    const cols = colsByPage[r.line.page];
+    const colOf = q => { const cx = (q.x + q.x1) / 2; let k = cols.findIndex(c => cx >= c[0] - 0.5 && cx <= c[1] + 0.5); return k < 0 ? 0 : k; };
+    const textOf = (ls, k) => ls.slice().sort((a,b) => b.y - a.y).map(l => {
+      const ps = l.parts.filter(q => colOf(q) === k); let out = '', prev = null;
+      for (const q of ps) { if (prev && q.x - prev.x1 > l.fs * 0.2) out += ' '; out += q.s; prev = q; }
+      return out;
+    }).join('');
+    const cells = cols.map((c, k) => ({s: textOf([r.line], k), full: textOf([r.line, ...r.ext], k)})).filter(c => c.full);
+    const di = cells.findIndex(c => DATE.test(c.s));
+    return finish({cells, di, m: cells[di].s.match(DATE)});
+  });
+}
+function finish(r){
+  const cells = r.cells, m = r.m;
+  const full = c => c.full;
+  const date = `${m[1]}-${m[2]}-${m[3]}`;
+  const nums = [];
+  for (let i = cells.length - 1; i > r.di && nums.length < 4; i--) { const v = num(cells[i].s); if (v != null) nums.unshift({i, v}); else if (nums.length) break; }
+  const after = cells.slice(r.di + 1, nums.length ? nums[0].i : cells.length);
+  const ioC = after.find(c => /^(입원|외래)$/.test(c.s));
+  const codeC = after.find(c => CODE.test(c.s));
+  const kind = (after.map(full).join('').match(/양방|한방/) || [''])[0];
+  const texts = after.filter(c => c !== ioC && c !== codeC).map(full).map(s => s.replace(/\((양방|한방)\)/g, '')).filter(Boolean);
+  const amt = nums.slice(-3).map(n => n.v);
+  const [total, benefit, paid] = amt.length === 3 ? amt : [null, null, amt.length ? amt[amt.length-1] : null];
+  const days = nums.length === 4 ? nums[0].v : null;
+  const check = (total != null && benefit != null && paid != null) ? (Math.abs(total - benefit - paid) <= 10 ? '맞음' : '안 맞음') : '-';
+  return {date, inst: texts[0] || '', dept: texts[1] || '', io: ioC ? ioC.s : '', kind, code: codeC ? codeC.s : '', dx: texts.slice(2).join(' '), days, total, benefit, paid, check};
+}
+/* ===== 파서 끝 ===== */
+
+// finish의 kind(양방/한방)는 claimcalc의 kindTag로. claimcalc의 kind는 기관 종류(의원·병원…)라 넘기지 않는다
+const toCalcRows = recs => recs.map((r, i) => ({no: i + 1, date: r.date, inst: r.inst, dept: r.dept, io: r.io, code: r.code, dx: r.dx,
+  days: r.days, total: r.total, benefit: r.benefit, paid: r.paid, kindTag: r.kind}));
+
+// PDF 바이트 → 진료 행. 결과: {rows} 또는 {error}
+async function readPdf(bytes, password){
+  if (!PDF_OK) return {error: 'PDF를 읽는 프로그램을 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.'};
+  let doc;
+  try {
+    doc = await pdfjsLib.getDocument({data: bytes.slice(), password}).promise;
+  } catch (e) {
+    if (e && e.name === 'PasswordException') return {error: e.code === 2 ? '비밀번호가 맞지 않아요. 다시 넣어 주세요.' : '이 PDF는 비밀번호가 필요해요. 비밀번호를 넣고 다시 눌러 주세요.', pw: true};
+    return {error: 'PDF를 열지 못했어요. 건강e음에서 저장한 PDF 원본인지 확인해 주세요.'};
+  }
+  const lines = [];
+  let itemCount = 0;
+  try {
+    for (let p = 1; p <= doc.numPages; p++) {
+      const page = await doc.getPage(p);
+      const tc = await page.getTextContent();
+      itemCount += tc.items.length;
+      lines.push(...toLines(tc.items, p));
+    }
+  } finally { doc.destroy(); }
+  if (!itemCount) return {error: 'PDF에서 글자를 찾지 못했어요. 인쇄나 캡처로 다시 저장한 파일은 읽을 수 없어요. 건강e음에서 받은 원본 PDF를 올려 주세요.'};
+  let recs;
+  try { recs = parse(lines); } catch (e) { recs = []; }
+  if (!recs.length) return {error: '진료 내역을 찾지 못했어요. 건강e음 ‘기본진료’ PDF가 맞는지 확인해 주세요.'};
+  return {rows: toCalcRows(recs)};
+}
+
+/* ===== 화면 상태 ===== */
+let fileBytes = null;
+let rows = null;
+let busy = false;
+
+function setStatus(el, text, cls){ el.textContent = text; el.className = 'status' + (cls ? ' ' + cls : ''); }
+
+$('file').addEventListener('change', async e => {
+  const f = e.target.files[0];
+  rows = null; fileBytes = null;
+  $('sec-gen').hidden = true; $('sec-res').hidden = true;
+  if (!f) { $('read').disabled = true; return; }
+  const isPdf = /\.pdf$/i.test(f.name) || f.type === 'application/pdf';
+  if (!isPdf) {
+    $('read').disabled = true;
+    $('file-name').textContent = '사진이나 다른 파일은 읽을 수 없어요.';
+    return setStatus($('status'), 'PDF 파일만 올릴 수 있어요. 건강e음에서 저장한 PDF를 골라 주세요.', 'err');
+  }
+  fileBytes = new Uint8Array(await f.arrayBuffer());
+  $('file-name').textContent = '고른 파일: ' + f.name;
+  $('file-btn').textContent = '다른 PDF 고르기';
+  $('read').disabled = false;
+  setStatus($('status'), '비밀번호를 넣고 [내 진료 내역 읽기]를 눌러 주세요.');
+});
+
+$('pw').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); runRead(); } });
+$('read').addEventListener('click', runRead);
+
+async function runRead(){
+  if (!fileBytes || busy) return;
+  busy = true; $('read').disabled = true;
+  setStatus($('status'), '읽고 있어요. 잠시만 기다려 주세요.');
+  const pw = $('pw').value;
+  $('pw').value = '';
+  const out = await readPdf(fileBytes, pw);
+  busy = false; $('read').disabled = false;
+  if (out.error) {
+    setStatus($('status'), out.error, 'err');
+    if (out.pw) $('pw').focus();
+    return;
+  }
+  rows = out.rows;
+  setStatus($('status'), `진료 내역 ${rows.length}건을 읽었어요. 아래에서 실손보험 가입 시기를 골라 주세요.`, 'ok');
+  showGens();
+}
+
+/* ===== 가입 시기 ===== */
+function showGens(){
+  const box = $('gens');
+  box.querySelectorAll('.gen').forEach(n => n.remove());
+  const add = (value, label, period, extra) => {
+    const l = document.createElement('label');
+    l.className = 'gen' + (extra ? ' ' + extra : '');
+    l.innerHTML = `<input type="radio" name="gen" value="${esc(value)}"><span><b>${esc(label)}</b><small>${esc(period)}</small></span>`;
+    box.appendChild(l);
+  };
+  for (const [k, g] of Object.entries(ClaimCalc.GENS)) add(k, g.label.replace(/\s*\(.*\)$/, ''), '가입 시기 ' + g.period);
+  add('unknown', '모르겠어요', '모든 경우로 계산해 범위로 보여 드려요', 'gen-unknown');
+  box.querySelectorAll('input').forEach(i => i.addEventListener('change', () => showResult(i.value)));
+  $('sec-gen').hidden = false; $('sec-res').hidden = true;
+  $('h-gen').focus();
+}
+
+/* ===== 결과 ===== */
+function computeResult(genKey){
+  const keys = genKey === 'unknown' ? Object.keys(ClaimCalc.GENS) : [genKey];
+  const results = keys.map(k => ClaimCalc.calcAll(rows, k, {dental: true}));
+  const sums = results.map(r => r.sumOk);
+  const lo = Math.min(...sums), hi = Math.max(...sums);
+  const ref = results[sums.indexOf(hi)];
+  // 병원별: 세대마다 금액이 다르면 범위로
+  const inst = new Map();
+  results.forEach(res => res.byInst.forEach(g => {
+    const x = inst.get(g.inst) || {inst: g.inst, from: g.from, to: g.to, n: 0, vals: []};
+    x.n = Math.max(x.n, g.n); if (g.from < x.from) x.from = g.from; if (g.to > x.to) x.to = g.to;
+    x.vals.push(g.sum); inst.set(g.inst, x);
+  }));
+  const byInst = [...inst.values()].map(x => ({...x, lo: x.vals.length < results.length ? 0 : Math.min(...x.vals), hi: Math.max(...x.vals)}))
+    .sort((a, b) => b.hi - a.hi);
+  // 건별: 세대 전체 최소~최대
+  const perRow = rows.map((_, i) => {
+    const rs = results.map(r => r.rows[i]);
+    const vals = rs.map(r => (r.status === 'ok' ? r.refund : 0));
+    return {...rs[0], lo: Math.min(...vals), hi: Math.max(...vals)};
+  });
+  const herb = ref.rows.filter(r => r.note === '한방 제외').length;
+  const dental = ref.rows.filter(r => r.dental && r.note !== '한방 제외').length;
+  const expired = ref.rows.filter(r => r.expired && r.status === 'ok').length;
+  const under = ref.rows.filter(r => r.status === 'under' && !r.expired).length;
+  const counted = ref.rows.filter(r => !r.expired && (r.status === 'ok' || r.status === 'under'));
+  const paidSum = counted.reduce((a, r) => a + Math.max(0, +r.paid || 0), 0);
+  return {gen: genKey, paidSum, nCounted: counted.length, range: genKey === 'unknown', lo, hi, byInst, perRow, herb, dental, expired, under, nOk: ref.nOk, cutoff: ref.cutoff};
+}
+
+// 한 건의 계산 과정을 말로 풀어 쓴다 (세대 하나를 골랐을 때만)
+const W = n => Number(Math.round(n || 0)).toLocaleString('ko-KR') + '원';
+const R5 = {의원:0.3,병원:0.4,종합병원:0.5,약국:0.3};
+function explain(r, genKey){
+  if (r.status === 'excluded') return r.note === '한방 제외' ? '1세대 실손은 한방 진료 보장이 약관마다 달라 계산에서 뺐어요.' : r.note === '직접 제외' ? '계산에서 뺐어요.' : '이 가입 시기 실손은 치과 진료를 보장하지 않아 뺐어요.';
+  const G = ClaimCalc.GENS[genKey], paid = Math.max(0, +r.paid || 0);
+  let s;
+  if (r.inpatient) {
+    s = genKey === 'g1' ? `입원: 낸 돈 ${W(paid)} 전액 = ${W(r.refund)}` : `입원: 낸 돈 ${W(paid)} × ${G.rate.replace('급여 ', '')} = ${W(r.refund)}`;
+  } else {
+    const base = G.ded[r.kind];
+    if (genKey === 'g1') s = `낸 돈 ${W(paid)} − 공제 ${W(base)} ${r.status === 'under' ? '→' : '='} ${W(r.refund)}`;
+    else if (genKey === 'g2' || genKey === 'g3') s = `(낸 돈 ${W(paid)} − ${r.kind} 공제 ${W(base)}) × 90% ${r.status === 'under' ? '→' : '='} ${W(r.refund)}`;
+    else {
+      const pct = genKey === 'g35' ? 0.1 : genKey === 'g4' ? 0.2 : (R5[r.kind] || 0.3);
+      const byPct = Math.round(paid * pct);
+      const why = byPct > base ? `낸 돈의 ${pct * 100}%(${W(byPct)})이 ${r.kind} 기본 공제 ${W(base)}보다 커서 ${W(byPct)}을 뺌` : `${r.kind} 기본 공제 ${W(base)}이 낸 돈의 ${pct * 100}%(${W(byPct)})보다 커서 ${W(base)}을 뺌`;
+      s = `낸 돈 ${W(paid)} − 공제 ${W(r.ded)} ${r.status === 'under' ? '→' : '='} ${W(r.refund)}<br><small>${why}</small>`;
+    }
+    if (r.status === 'under') s += paid === 0 ? '<br><small>낸 돈이 0원이라 받을 금액이 없어요.</small>' : '<br><small>공제 금액이 낸 돈보다 커서 0원이에요.</small>';
+  }
+  if (r.kindTag === '한방' || /한의원|한방/.test((r.inst || '') + (r.dept || ''))) s += '<br><small>한방 진료도 건강보험이 적용된 부분은 계산에 넣었어요. 한약·약침 같은 비급여는 이 자료에 없어요.</small>';
+  if (r.expired && r.status === 'ok') s += '<br><small>진료한 지 3년이 지나 위 합계에는 넣지 않았어요.</small>';
+  return s;
+}
+
+const ex = n => Number(Math.round(n || 0)).toLocaleString('ko-KR');
+const amt = (lo, hi, range) => range && lo !== hi ? `${ex(lo)}원 ~ ${ex(hi)}원` : `${ex(hi)}원`;
+const ymdDot = s => String(s || '').replace(/-/g, '.');
+
+function showResult(genKey){
+  const R = computeResult(genKey);
+  const big = R.range && R.lo !== R.hi
+    ? `약 ${ex(R.lo)}<span class="unit">원</span> ~ ${ex(R.hi)}<span class="unit">원</span>`
+    : `약 ${ex(R.hi)}<span class="unit">원</span>`;
+  const facts = [];
+  facts.push(`최근 3년(${ymdDot(R.cutoff)} 이후) 진료 중 예상 금액이 나온 건: ${R.nOk}건`);
+  if (R.expired) facts.push(`청구 기간(3년)이 지났을 수 있는 건 ${R.expired}건 (위 금액에 넣지 않았어요)`);
+  if (R.under) facts.push(`낸 돈이 공제 금액보다 적어 0원으로 본 건 ${R.under}건`);
+  if (R.herb) facts.push(`한방 진료 ${R.herb}건은 1세대 실손 약관마다 보장이 달라 뺐어요`);
+  if (R.dental) facts.push(`치과 진료 ${R.dental}건은 건강보험이 적용된 부분만 넣었어요 (2009년 9월 이전 가입은 제외)`);
+
+  const table = R.byInst.length ? `
+    <div class="tbl"><table>
+      <caption>병원별 요약</caption>
+      <thead><tr><th scope="col">병원 · 기간</th><th scope="col" class="r">건수</th><th scope="col" class="r">예상액</th></tr></thead>
+      <tbody>${R.byInst.map(g => `<tr><td>${esc(g.inst)}<br><small class="muted nw">${esc(ymdDot(g.from))}${g.from !== g.to ? ' ~ ' + esc(ymdDot(g.to)) : ''}</small></td><td class="r">${g.n}건</td><td class="r">${R.range && g.lo !== g.hi ? ex(g.lo) + '~<br>' + ex(g.hi) : ex(g.hi)}원</td></tr>`).join('')}</tbody>
+    </table></div>` : '<p>최근 3년 안에서 계산에 들어간 진료가 없어요.</p>';
+
+  const detail = `
+    <details>
+      <summary>진료 내역 전체 보기 (${R.perRow.length}건)</summary>
+      <p class="hint">상병명은 이 화면에만 보이고 어디로도 보내지 않아요.${R.range ? ' 가입 시기를 고르시면 건마다 무엇을 얼마나 뺐는지 보여 드려요.' : ''}</p>
+      <div class="tbl"><table>
+        <thead><tr><th scope="col">진료일</th><th scope="col">병원 · 상병</th><th scope="col" class="r">예상액</th></tr></thead>
+        <tbody>${R.perRow.map(r => `<tr><td class="nw">${esc(ymdDot(r.date))}${r.expired ? '<br><small>3년 지남</small>' : ''}</td><td>${esc(r.inst)}${r.io ? ' · ' + esc(r.io) : ''}<br><small class="muted">${esc([r.code, r.dx].filter(Boolean).join(' '))}</small><br><small class="muted">낸 돈 ${r.paid == null ? '-' : Number(r.paid).toLocaleString('ko-KR') + '원'}</small></td><td class="r">${r.status === 'excluded' ? '제외' : amt(r.lo, r.hi, R.range).replace(' ~ ', '~<br>')}</td></tr>${R.range ? '' : `<tr class="calc"><td></td><td colspan="2"><div class="calc-box">${explain(r, R.gen)}</div></td></tr>`}`).join('')}</tbody>
+      </table></div>
+    </details>`;
+
+  $('res').innerHTML = `
+    <p class="result-head">청구 가능성이 있는 예상 금액</p>
+    <p class="amount">${big}</p>
+    <p class="caveat">확정 금액이 아닙니다. 가입한 보험 약관, 청구 시점, 비급여 진료(이 자료에 없음)에 따라 달라집니다.</p>
+    ${R.range ? '<p class="small muted">가입 시기를 모르셔서 모든 경우로 계산한 범위예요.</p>' : '<p class="small muted">고르신 가입 시기 기준으로 계산한 예상 금액이에요.</p>'}
+    ${R.range ? '' : `<p class="calc-sum">최근 3년 진료 ${R.nCounted}건에서 낸 돈 <b>${W(R.paidSum)}</b><br>− 공제·자기부담 <b>${W(R.paidSum - R.hi)}</b><br>= 예상 <b>${W(R.hi)}</b><br><small class="muted">아래 '진료 내역 전체 보기'에서 건마다 무엇을 얼마나 뺐는지 볼 수 있어요. 제외된 건과 3년 지난 건은 들어가지 않았어요.</small></p>`}
+    <ul class="facts">${facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+    ${table}
+    ${detail}
+    <a class="btn line" href="#h-claim">청구 방법 보기</a>`;
+  $('sec-res').hidden = false;
+  $('sec-claim').hidden = false;
+  $('h-res').focus();
+  $('sec-res').scrollIntoView({block: 'start'});
+}
+
+/* ===== 상담 신청 (진료 내역·계산 결과·세대 선택은 보내지 않음) ===== */
+// 휴대폰 번호 입력 중 자동 하이픈 (010-1234-5678)
+$('phone').addEventListener('input', e => { let v = e.target.value; const d = v.replace(/\D/g,'').slice(0,11); v = d.length===10 && !d.startsWith('010') ? d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6) : d.length>7 ?d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7) : d.length>3 ? d.slice(0,3)+'-'+d.slice(3) : d; e.target.value = v; });
+const PHONE = /^01[016789]-?\d{3,4}-?\d{4}$/;
+let submitted = false;
+const phoneNorm = p => { const d = p.replace(/\D/g, ''); return d.length === 11 ? `${d.slice(0,3)}-${d.slice(3,7)}-${d.slice(7)}` : `${d.slice(0,3)}-${d.slice(3,6)}-${d.slice(6)}`; };
+function showErr(inputId, errId, bad){ $(errId).hidden = !bad; if (inputId) $(inputId).setAttribute('aria-invalid', bad ? 'true' : 'false'); }
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (submitted) return;
+  const name = $('name').value.trim();
+  const phone = $('phone').value.trim();
+  const timeEl = document.querySelector('input[name=time]:checked');
+  const agree = $('agree').checked;
+  const badName = !name, badPhone = !PHONE.test(phone.replace(/\s/g, '')), badTime = !timeEl, badAgree = !agree;
+  showErr('name', 'name-err', badName); showErr('phone', 'phone-err', badPhone); showErr(null, 'time-err', badTime); showErr(null, 'agree-err', badAgree);
+  if (badName || badPhone || badTime || badAgree) {
+    setStatus($('form-status'), '빠진 칸을 확인해 주세요.', 'err');
+    (badName ? $('name') : badPhone ? $('phone') : badTime ? document.querySelector('input[name=time]') : $('agree')).focus();
+    return;
+  }
+  submitted = true; $('send').disabled = true;
+  if (!INTAKE_URL) {
+    setStatus($('form-status'), '');
+    $('form-card').innerHTML = '<div class="done test" role="status">시험 모드: 전송하지 않았어요.<br><span class="small muted">접수 주소가 아직 연결되지 않았어요.</span></div>';
+    return;
+  }
+  setStatus($('form-status'), '보내고 있어요.');
+  const q = new URLSearchParams(location.search);
+  const body = new URLSearchParams({
+    '타임스탬프': new Date().toISOString(),
+    '성함': name,
+    '휴대폰': phoneNorm(phone),
+    '연락 희망 시간': timeEl.value,
+    '개인정보 수집 동의': '동의',
+    '제3자 제공 동의': $('agree3').checked ? '동의' : '미동의',
+    '유입': 'site_claim',
+    'utm_source': q.get('utm_source') || '',
+    'utm_content': q.get('utm_content') || '',
+    'website': $('website').value
+  });
+  try {
+    await fetch(INTAKE_URL, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body});
+    $('form-card').innerHTML = '<div class="done" role="status">신청이 접수됐어요. 김신혁 FP가 오늘 안에 직접 연락드려요.<br><span class="small">(밤 9시 이후 신청은 다음 날 오전 9시대)</span></div>';
+  } catch (err) {
+    submitted = false; $('send').disabled = false;
+    setStatus($('form-status'), '보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.', 'err');
+  }
+});
+
+// 콘솔 확인용 (외부 전송 없음)
+window.__test = {toLines, parse, finish, toCalcRows, readPdf, computeResult, showResult, setRows: r => { rows = r; showGens(); }};
+</script>
+</body>
+</html>
