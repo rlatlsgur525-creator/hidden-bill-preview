@@ -133,6 +133,9 @@ details > * + *{margin-top:8px}
 .kv .k{color:var(--sub)}
 .kv .v{font-weight:600;white-space:nowrap}
 .kv-cap{font-size:15px;font-weight:700;margin:0 0 -8px 4px}
+.privacy-box{background:#fff;border-radius:var(--rb);padding:20px;display:flex;flex-direction:column;gap:12px}
+.privacy-box h2{font-size:20px;margin:0}
+.privacy-box ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
 .sample-note{font-size:13px;color:var(--sub);line-height:1.55}
 
 .times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:0;margin:0;padding:0;min-width:0}
@@ -181,21 +184,29 @@ footer a{display:inline-block;min-height:44px;padding:10px 0;color:var(--yel)}
     </figure>
     <a class="btn" href="#h-get">내 병원비 찾아보기</a>
 
+    <section class="privacy-box" aria-labelledby="h-only">
+      <h2 id="h-only">진료 내역은 고객님만 볼 수 있어요</h2>
+      <ul>
+        <li>PDF는 고객님 휴대폰(컴퓨터) 안에서만 열려요.</li>
+        <li>김신혁 FP는 진료 내역과 계산 결과를 받지 않고, 볼 수도 없어요.</li>
+        <li>창을 닫으면 화면에서 사라져요.</li>
+      </ul>
+    </section>
+
     <section class="sample" aria-labelledby="h-sample">
-      <p class="sample-tag">예시 화면</p>
-      <h2 id="h-sample" class="sample-lead">PDF를 올리면 이렇게 보여 드려요</h2>
+      <p class="sample-tag">가상 예시 화면</p>
+      <h2 id="h-sample" class="sample-lead">내 PDF를 열면 내 화면에 이렇게 보여요</h2>
       <p class="result-head">청구 가능성이 있는 예상 금액</p>
-      <p class="amount">약 842,400<span class="unit">원</span></p>
-      <p class="calc-sum">최근 3년 진료 37건에서 낸 돈 <b>1,027,400원</b><br>− 공제(건당 5,000원) <b>185,000원</b><br>= 예상 <b>842,400원</b></p>
+      <p class="amount">약 260,000<span class="unit">원</span></p>
+      <p class="calc-sum">최근 3년 진료 12건에서 낸 돈 <b>320,000원</b><br>− 공제(건당 5,000원) <b>60,000원</b><br>= 예상 <b>260,000원</b></p>
       <p class="kv-cap">병원별 요약</p>
       <ul class="kv">
-        <li><span class="k">○○병원 · 3건</span><span class="v">294,700원</span></li>
-        <li><span class="k">○○병원 · 11건</span><span class="v">273,600원</span></li>
-        <li><span class="k">○○약국 · 4건</span><span class="v">107,500원</span></li>
-        <li><span class="k">○○병원 · 1건</span><span class="v">81,800원</span></li>
-        <li><span class="k">그 밖의 병원·약국 14곳 · 18건</span><span class="v">84,800원</span></li>
+        <li><span class="k">A병원 · 3건</span><span class="v">130,000원</span></li>
+        <li><span class="k">B병원 · 2건</span><span class="v">78,000원</span></li>
+        <li><span class="k">C의원 · 4건</span><span class="v">28,000원</span></li>
+        <li><span class="k">D약국 · 3건</span><span class="v">24,000원</span></li>
       </ul>
-      <p class="sample-note">1세대 실손(통원 공제 5,000원) 가입자의 실제 진료 내역으로 계산한 예시입니다. 이름과 병원명은 가렸습니다. 가입 시기와 진료 내역에 따라 결과는 다르며, 확정 금액이 아닙니다.</p>
+      <p class="sample-note">이해를 돕기 위해 만든 가상의 예시이며, 실제 고객의 진료 내역이 아닙니다. 1세대 실손(통원 공제 5,000원) 기준으로 계산했습니다. 가입 시기와 진료 내역에 따라 결과는 다르며, 확정 금액이 아닙니다.</p>
     </section>
   </div></header>
 
@@ -225,13 +236,14 @@ footer a{display:inline-block;min-height:44px;padding:10px 0;color:var(--yel)}
     </div>
     <p class="safe">
       <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 10V8a6 6 0 1 1 12 0v2M5 10h14v11H5z"/></svg>
-      <span>올린 자료와 비밀번호는 이 휴대폰(컴퓨터) 밖으로 나가지 않아요.</span>
+      <span>받은 PDF와 비밀번호는 고객님 휴대폰(컴퓨터) 밖으로 나가지 않아요. 김신혁 FP에게도 전달되지 않아요.</span>
     </p>
   </div></section>
 
-  <!-- 2. PDF 올리기 -->
+  <!-- 2. 내 기기에서 PDF 열기 -->
   <section class="sec" aria-labelledby="h-up"><div class="wrap">
-    <div class="head"><p class="step">2단계</p><h2 id="h-up">PDF 올리기</h2></div>
+    <div class="head"><p class="step">2단계</p><h2 id="h-up">내 휴대폰(컴퓨터)에서 PDF 열기</h2>
+    <p class="lead">어디로도 보내지 않고, 고객님 화면에서만 계산해요.</p></div>
     <div class="card">
       <div class="file-pick">
         <input id="file" type="file" accept="application/pdf,.pdf" aria-describedby="file-name">
@@ -277,8 +289,10 @@ footer a{display:inline-block;min-height:44px;padding:10px 0;color:var(--yel)}
       <p class="hint">서류 발급 비용은 병원마다 달라요. 발급을 대신해 주는 앱·업체는 수수료가 따로 붙을 수 있어요.</p>
     </div>
     <div class="card">
-      <h3>② 담당 전문가에게 안내받기</h3>
-      <p>필요한 서류와 청구 순서를 알려 드려요. 준비하신 서류를 보험회사에 전달하는 일도 도와 드려요.</p>
+      <h3>② 청구 절차 상담받기</h3>
+      <p>청구 절차가 궁금하시면 필요한 서류와 청구 순서를 알려 드려요. 청구는 고객님이 직접 하세요.</p>
+      <p>만나서 상담할 때도 진료 자료는 고객님이 직접 가지고 보세요. 김신혁 FP는 자료나 사본을 받지 않고, 저장하지도 않아요.</p>
+      <p class="hint">진료 내역 파일은 문자나 카카오톡으로 보내지 말아 주세요.</p>
       <a class="btn line" href="#h-form">안내 상담 신청</a>
     </div>
   </div></section>
@@ -295,7 +309,7 @@ footer a{display:inline-block;min-height:44px;padding:10px 0;color:var(--yel)}
   <!-- 상담 신청 -->
   <section class="sec" aria-labelledby="h-form"><div class="wrap">
     <div class="head"><h2 id="h-form">상담 신청</h2>
-    <p class="lead">진료 내역과 계산 결과는 보내지 않아요. 아래 세 가지만 받아요.</p></div>
+    <p class="lead">진료 내역과 계산 결과는 받지 않아요. 연락에 필요한 아래 세 가지만 받아요.</p></div>
     <div class="card" id="form-card">
       <form id="form" novalidate style="display:flex;flex-direction:column;gap:20px">
         <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>웹사이트<input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
@@ -492,7 +506,7 @@ async function readPdf(bytes, password){
       lines.push(...toLines(tc.items, p));
     }
   } finally { doc.destroy(); }
-  if (!itemCount) return {error: 'PDF에서 글자를 찾지 못했어요. 인쇄나 캡처로 다시 저장한 파일은 읽을 수 없어요. 건강e음에서 받은 원본 PDF를 올려 주세요.'};
+  if (!itemCount) return {error: 'PDF에서 글자를 찾지 못했어요. 인쇄나 캡처로 다시 저장한 파일은 읽을 수 없어요. 건강e음에서 받은 원본 PDF를 골라 주세요.'};
   let recs;
   try { recs = parse(lines); } catch (e) { recs = []; }
   if (!recs.length) return {error: '진료 내역을 찾지 못했어요. 건강e음 ‘기본진료’ PDF가 맞는지 확인해 주세요.'};
@@ -515,7 +529,7 @@ $('file').addEventListener('change', async e => {
   if (!isPdf) {
     $('read').disabled = true;
     $('file-name').textContent = '사진이나 다른 파일은 읽을 수 없어요.';
-    return setStatus($('status'), 'PDF 파일만 올릴 수 있어요. 건강e음에서 저장한 PDF를 골라 주세요.', 'err');
+    return setStatus($('status'), 'PDF 파일만 열 수 있어요. 건강e음에서 저장한 PDF를 골라 주세요.', 'err');
   }
   fileBytes = new Uint8Array(await f.arrayBuffer());
   $('file-name').textContent = '고른 파일: ' + f.name;
@@ -653,6 +667,7 @@ function showResult(genKey){
     </details>`;
 
   $('res').innerHTML = `
+    <p class="hint">이 결과는 고객님 화면에만 보여요. 김신혁 FP에게 전달되지 않아요.</p>
     <p class="result-head">청구 가능성이 있는 예상 금액</p>
     <p class="amount">${big}</p>
     <p class="caveat">확정 금액이 아닙니다. 가입한 보험 약관, 청구 시점, 비급여 진료(이 자료에 없음)에 따라 달라집니다.</p>
