@@ -26,7 +26,7 @@ a{color:var(--navy)}
 p{margin:0}
 
 /* 설계사 지정 문구 + 고정 헤더 */
-.agent{margin:0;padding:8px 20px;background:var(--card);border-bottom:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--sub);text-align:center}
+.agent{margin:0;padding:8px 20px;background:var(--card);border-bottom:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--sub);text-align:center}
 .top{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
 .top .wrap{flex-direction:row;align-items:center;justify-content:space-between;min-height:60px;padding:8px 20px}
 .top .brand img{display:block;height:28px;width:auto}
@@ -48,7 +48,7 @@ h3{font-size:20px;font-weight:700;margin:0}
 .card{background:var(--card);border-radius:var(--r);padding:24px 20px;display:flex;flex-direction:column;gap:16px}
 .muted{color:var(--sub)}
 .small{font-size:17px}
-.hint{font-size:15px;color:var(--sub)}
+.hint{font-size:16px;color:var(--sub)}
 
 ol.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:flex;flex-direction:column;gap:16px}
 ol.steps li{counter-increment:s;position:relative;padding-left:44px;min-height:32px}
@@ -113,15 +113,86 @@ td small{font-size:13px}
 details summary{cursor:pointer;font-weight:700;color:var(--navy);min-height:48px;display:flex;align-items:center;font-size:17px}
 details > * + *{margin-top:8px}
 
+/* 구간 색 */
+[hidden]{display:none!important}
+.sec{padding:48px 20px}
+.sec.white{background:var(--card)}
+.sec.white .card{background:var(--fill)}
+.sec.white ol.steps li::before,.sec.white .card .btn.line{background:#fff}
+.sec.navy,.hero{background:#132646;color:#fff}
+.sec.warm{background:#FFF3C4}
+#steps .sec{padding:28px 20px}
+#steps .sec:first-child{padding-top:48px}
+#steps .sec:last-child{padding-bottom:48px}
+h2.big{font-size:28px;font-weight:800;letter-spacing:-0.03em}
+.navy h2{color:#fff}
+.navy em,.hero em{font-style:normal;color:var(--yel)}
+.step{align-self:flex-start;background:var(--navy);color:#fff;border-radius:999px;padding:2px 14px;margin:0 0 8px}
+#steps h2{font-size:24px;font-weight:800}
+
 /* 첫 화면 */
-.hero-img{margin:0;display:flex;flex-direction:column;gap:8px}
-.hero-img img{display:block;width:100%;height:auto;border-radius:var(--r)}
-.hero-img figcaption{font-size:13px;text-align:right}
-.hero-img figcaption a{color:var(--sub);display:inline-block;min-height:24px}
-.stat{font-size:17px;color:var(--sub);line-height:1.5}
-.stat b{display:block;font-size:28px;font-weight:800;color:var(--navy);letter-spacing:-0.03em;margin:4px 0}
-.stat small{display:block;margin-top:8px;font-size:13px;color:var(--sub)}
-.stat small a{color:var(--sub)}
+.hero{padding:32px 20px 36px}
+.hero h1{color:#fff;font-size:clamp(30px,8.700vw,40px);line-height:1.32}
+.hero-art{display:block;width:calc(100% + 24px);height:auto;margin:-8px -12px}
+.stat{border-top:1px solid rgba(255,255,255,.22);padding-top:20px;display:flex;flex-direction:column;gap:8px;font-size:17px;line-height:1.5}
+.stat b{display:block;font-size:24px;font-weight:800;color:var(--yel);letter-spacing:-0.02em}
+.stat .src{font-size:14px;color:#c9d3e6}
+.stat .src a{color:#fff;display:inline-block;padding:4px 0}
+
+/* 전체 순서 */
+.flow{list-style:none;margin:12px 0 0;padding:0;counter-reset:f}
+.flow li{counter-increment:f;position:relative;padding:4px 0 32px 64px;display:flex;flex-direction:column;gap:4px}
+.flow li::before{content:counter(f);position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--yel);color:var(--navy);font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;z-index:1}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:#C9D1DC}
+.flow li:last-child{padding-bottom:0}
+.flow b{font-size:21px;font-weight:700}
+.flow span{font-size:17px;color:var(--sub)}
+
+/* 안심 안내 */
+.assure{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:28px}
+.assure li{display:flex;gap:16px;align-items:flex-start}
+.assure svg{flex:none;width:52px;height:52px;padding:12px;border-radius:16px;background:rgba(255,255,255,.1);fill:none;stroke:var(--yel);stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}
+.assure p{font-size:17px;color:#d7dfee}
+.assure b{display:block;font-size:21px;color:#fff}
+
+.vid summary,.consent-detail summary,.card>details summary{gap:10px;text-decoration:underline;text-underline-offset:4px}
+.vid summary::after,.consent-detail summary::after,.card>details summary::after{content:"";width:8px;height:8px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg) translate(-2px,-2px)}
+.vid summary,.consent-detail summary,.card>details summary{list-style:none}
+details summary::-webkit-details-marker{display:none}
+.vid[open]>summary::after,.consent-detail[open]>summary::after,.card>details[open]>summary::after{transform:rotate(-135deg)}
+
+/* 받는 방법 탭 */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:var(--rb);background:var(--fill)}
+.tabs button{min-height:52px;border:0;border-radius:12px;background:none;font:inherit;font-size:17px;font-weight:700;color:var(--sub);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}
+.way{display:flex;flex-direction:column;gap:16px}
+.way-t{font-weight:700;font-size:17px}
+.help{text-align:center;font-size:17px;padding-top:4px}
+.help a{display:inline-block;padding:8px 0;font-weight:700}
+
+/* 결과 맨 위 */
+.already{background:#FFF3C4;border-radius:12px;padding:14px 16px;font-size:17px;line-height:1.5}
+.res-top{background:var(--navy);border-radius:var(--rb);padding:24px 16px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.res-top .result-head{color:#d7dfee}
+.res-top .amount{color:var(--yel);margin:0;font-size:clamp(34px,10.500vw,48px)}
+.res-top .amount .unit{color:#fff}
+.res-top .only{font-size:15px;color:#d7dfee;line-height:1.5}
+
+/* 질문, 담당자, 고정 버튼 */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;justify-content:space-between;gap:12px;min-height:68px;padding:12px 4px;font-size:19px;color:var(--ink);line-height:1.4}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:10px;height:10px;border-right:2.500px solid var(--navy);border-bottom:2.500px solid var(--navy);transform:rotate(45deg);margin-right:4px}
+.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq p{font-size:17px;color:var(--sub);padding:0 4px 20px}
+.fp{display:flex;flex-direction:column;gap:4px;padding:0 4px 24px;margin-bottom:12px;border-bottom:1px solid #E3CF83}
+.fp-tag{font-size:15px;font-weight:700;color:var(--navy)}
+.fp-name{font-size:32px;font-weight:800;letter-spacing:-0.03em;line-height:1.3}
+.fp-org{font-size:17px;color:var(--sub);margin-bottom:8px}
+.warm .btn{background:var(--navy);color:#fff}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+.dock .btn{max-width:560px;margin:0 auto;min-height:56px}
 .sample{background:var(--fill);border-radius:var(--r);padding:24px 20px;display:flex;flex-direction:column;gap:16px}
 .sample-tag{align-self:flex-start;background:var(--card);color:var(--sub);font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px}
 .sample-lead{font-size:17px;font-weight:700;color:var(--ink);margin:-8px 0 0}
@@ -133,10 +204,7 @@ details > * + *{margin-top:8px}
 .kv .k{color:var(--sub)}
 .kv .v{font-weight:600;white-space:nowrap}
 .kv-cap{font-size:15px;font-weight:700;margin:0 0 -8px 4px}
-.privacy-box{background:#fff;border-radius:var(--rb);padding:20px;display:flex;flex-direction:column;gap:12px}
-.privacy-box h2{font-size:20px;margin:0}
-.privacy-box ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
-.sample-note{font-size:13px;color:var(--sub);line-height:1.55}
+.sample-note{font-size:15px;color:var(--sub);line-height:1.55}
 
 .times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:0;margin:0;padding:0;min-width:0}
 .times label{position:relative}
@@ -161,6 +229,11 @@ details > * + *{margin-top:8px}
 .notice .claim{font-weight:700;color:#fff;font-size:17px}
 footer{margin-top:16px;padding-top:8px;border-top:1px solid #2a3b5c;font-size:15px}
 footer a{display:inline-block;min-height:44px;padding:10px 0;color:var(--yel)}
+@media (max-width:359px){
+  .top .wrap{padding:8px 16px;gap:8px}
+  .top .brand img{height:22px}
+  .top .pill{padding:0 12px}
+}
 @media (min-width:600px){
   .gens{grid-template-columns:1fr 1fr}
   .gens .gen-unknown{grid-column:1 / -1}
@@ -177,22 +250,16 @@ footer a{display:inline-block;min-height:44px;padding:10px 0;color:var(--yel)}
 </div>
 <main>
   <header class="hero"><div class="wrap">
-    <h1 class="sr">아직 청구하지 않은 실손 보험금이 있는지 직접 찾아보세요</h1>
-    <figure class="hero-img">
-      <img src="media/hero.png" width="1080" height="1411" alt="아직 청구하지 않은 실손 보험금이 있는지 직접 찾아보세요. 최근 3년(2024~2026년)간 청구되지 않은 실손보험금 최대 1조원 규모 추정. 출처: 금융위원회 보도자료(2026.11.19), 「지난 3년간 실손보험금, 실손24를 통해 청구」">
-      <figcaption><a href="https://www.fsc.go.kr/no010101/88173" target="_blank" rel="noopener">출처 원문 보기 (금융위원회 보도자료)</a></figcaption>
-    </figure>
-    <a class="btn" href="#h-get">내 병원비 찾아보기</a>
+    <h1><em>아직 청구하지 않은<br>실손 보험금</em>이 있는지<br>직접 찾아보세요</h1>
+    <img class="hero-art" src="media/hero_art.png" width="1080" height="492" alt="">
+    <a class="btn" id="hero-cta" href="#h-get">내 병원비 찾아보기</a>
+    <div class="stat">
+      <p>최근 3년(2024~2026년)간 청구되지 않은 실손보험금 <b>최대 1조원 규모 추정</b></p>
+      <p class="src">출처: 금융위원회 보도자료(2026.11.19), 「지난 3년간 실손보험금, 실손24를 통해 청구」 <a href="https://www.fsc.go.kr/no010101/88173" target="_blank" rel="noopener">원문 보기</a></p>
+    </div>
+  </div></header>
 
-    <section class="privacy-box" aria-labelledby="h-only">
-      <h2 id="h-only">진료 내역은 고객님만 볼 수 있어요</h2>
-      <ul>
-        <li>PDF는 고객님 휴대폰(컴퓨터) 안에서만 열려요.</li>
-        <li>김신혁 FP는 진료 내역과 계산 결과를 받지 않고, 볼 수도 없어요.</li>
-        <li>창을 닫으면 화면에서 사라져요.</li>
-      </ul>
-    </section>
-
+  <div class="sec white"><div class="wrap">
     <section class="sample" aria-labelledby="h-sample">
       <p class="sample-tag">가상 예시 화면</p>
       <h2 id="h-sample" class="sample-lead">내 PDF를 열면 내 화면에 이렇게 보여요</h2>
@@ -206,38 +273,67 @@ footer a{display:inline-block;min-height:44px;padding:10px 0;color:var(--yel)}
         <li><span class="k">C의원 · 4건</span><span class="v">28,000원</span></li>
         <li><span class="k">D약국 · 3건</span><span class="v">24,000원</span></li>
       </ul>
-      <p class="sample-note">이해를 돕기 위해 만든 가상의 예시이며, 실제 고객의 진료 내역이 아닙니다. 1세대 실손(통원 공제 5,000원) 기준으로 계산했습니다. 가입 시기와 진료 내역에 따라 결과는 다르며, 확정 금액이 아닙니다.</p>
+      <p class="sample-note">이해를 돕기 위해 만든 가상의 예시이며, 실제 고객의 진료 내역이 아닙니다. 1세대 실손(통원 공제 5,000원) 기준으로 계산했습니다. 가입 시기와 진료 내역에 따라 결과는 다르며, 확정 금액이 아닙니다. 이미 청구한 진료가 있으면 그 금액은 빼고 보셔야 합니다.</p>
     </section>
-  </div></header>
+  </div></div>
 
+  <!-- 전체 순서 -->
+  <section class="sec" aria-labelledby="h-how"><div class="wrap">
+    <h2 id="h-how" class="big">이렇게 찾아요</h2>
+    <ol class="flow">
+      <li><b>진료 내역 PDF 받기</b><span>건강보험심사평가원에서 본인이 직접 받아요.</span></li>
+      <li><b>내 화면에서 열어 보기</b><span>PDF는 어디로도 보내지 않아요.</span></li>
+      <li><b>실손보험 가입 시기 고르기</b><span>가입 시기에 맞춰 예상 금액을 계산해요.</span></li>
+      <li><b>결과 보고 직접 청구하기</b><span>이미 청구한 진료는 빼고, 가입한 보험회사에 청구해요. 절차가 궁금하시면 상담을 신청하세요.</span></li>
+    </ol>
+  </div></section>
+
+  <!-- 안심 안내 -->
+  <section class="sec navy" aria-labelledby="h-only"><div class="wrap">
+    <h2 id="h-only" class="big">진료 내역은<br><em>고객님만</em> 볼 수 있어요</h2>
+    <ul class="assure">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><p><b>내 기기 안에서만 열려요</b>PDF와 비밀번호는 휴대폰(컴퓨터) 밖으로 나가지 않아요.</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10 5.3A10 10 0 0 1 12 5c5.5 0 9 5 9.500 7a13 13 0 0 1-3 4M6.500 7.500A13 13 0 0 0 2.500 12C3 14 6.500 19 12 19a10 10 0 0 0 4-.9M9.900 9.900a3 3 0 0 0 4.200 4.200"/></svg><p><b>김신혁 FP에게 전달되지 않아요</b>이 페이지에서 연 진료 내역과 계산 결과는 FP가 볼 수 없어요.</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.500"/><path d="M3 8.500h18M9.500 12l5 5M14.500 12l-5 5"/></svg><p><b>창을 닫으면 이 페이지에서 사라져요</b>받은 PDF 파일은 기기에 남아 있으니, 필요 없으면 지워 주세요.</p></li>
+    </ul>
+  </div></section>
+
+  <div id="steps">
   <!-- 1. 자료 받는 법 -->
   <section class="sec" aria-labelledby="h-get"><div class="wrap">
     <div class="head"><p class="step">1단계</p><h2 id="h-get">진료 내역 PDF 받기</h2></div>
     <div class="card">
-      <p class="pc-t">컴퓨터로 받는 방법</p>
-      <ol class="steps">
-        <li><a href="https://www.hira.or.kr/main.do" target="_blank" rel="noopener"><b>건강보험심사평가원 홈페이지</b></a>에서 <b>내 진료정보 열람</b>을 눌러요.</li>
-        <li>화면 아래 <b>‘내 진료정보 열람’ 조회하기</b>를 눌러요.</li>
-        <li>본인인증을 하고 <b>필수 항목</b>에 체크해요.</li>
-        <li><b>상병항목 표시</b>와 <b>민감상병 표시</b>에 체크하고, 대상기간 <b>5년</b>을 눌러 조회해요.</li>
-        <li><b>기본진료내역</b> 탭에서 <b>전체 다운로드</b>를 눌러요.</li>
-      </ol>
-      <p class="hint">PDF에 비밀번호가 걸려 있으면 <b>생년월일 8자리</b>예요. <span class="nw">(예: 19650312)</span></p>
-      <div class="pc">
-        <p class="pc-t">휴대폰 앱으로 받을 때</p>
-        <video class="guide" src="media/guide.mp4" poster="media/guide_poster.jpg" controls playsinline muted preload="none" aria-label="건강e음 앱에서 진료 내역을 저장하는 화면 안내 영상 (17초)"></video>
-        <ul>
-          <li><b>건강e음</b> 앱에서 <b>내 진료정보 열람</b>을 열고 안내에 동의해요.</li>
+      <div class="tabs" role="group" aria-label="받는 방법 고르기">
+        <button type="button" id="tab-m" aria-controls="way-m" aria-pressed="true">휴대폰으로</button>
+        <button type="button" id="tab-p" aria-controls="way-p" aria-pressed="false">컴퓨터로</button>
+      </div>
+      <div class="way" id="way-m">
+        <p class="way-t">휴대폰 앱으로 받는 방법</p>
+        <ol class="steps">
+          <li><b>건강e음</b> 앱을 설치하고 본인인증을 해요.</li>
+          <li><b>내 진료정보 열람</b>을 열고 안내에 동의해요.</li>
           <li>조회 기간을 <b>가장 길게</b> 골라 조회해요.</li>
           <li><b>기본진료</b> 탭에서 <b>다운로드</b>를 눌러요.</li>
-        </ul>
-        <p class="hint">앱 버전에 따라 메뉴 이름이 조금 다를 수 있어요.</p>
+        </ol>
+        <details class="vid"><summary>영상으로 보기 (17초)</summary>
+          <video class="guide" src="media/guide.mp4" poster="media/guide_poster.jpg" controls playsinline muted preload="none" aria-label="건강e음 앱에서 진료 내역을 저장하는 화면 안내 영상 (17초)"></video>
+        </details>
+        <p class="hint">받은 파일은 보통 휴대폰의 ‘다운로드’ 폴더에 있어요. 앱 버전에 따라 메뉴 이름이 조금 다를 수 있어요.</p>
       </div>
+      <div class="way" id="way-p" hidden>
+        <p class="way-t">컴퓨터로 받는 방법</p>
+        <ol class="steps">
+          <li><a href="https://www.hira.or.kr/main.do" target="_blank" rel="noopener"><b>건강보험심사평가원 홈페이지</b></a>에서 <b>내 진료정보 열람</b>을 눌러요.</li>
+          <li>화면 아래 <b>‘내 진료정보 열람’ 조회하기</b>를 눌러요.</li>
+          <li>본인인증을 하고 <b>필수 항목</b>에 체크해요.</li>
+          <li><b>상병항목 표시</b>와 <b>민감상병 표시</b>에 체크하고, 대상기간 <b>5년</b>을 눌러 조회해요.</li>
+          <li><b>기본진료내역</b> 탭에서 <b>전체 다운로드</b>를 눌러요.</li>
+        </ol>
+        <p class="hint">컴퓨터로 받으셨으면 이 페이지도 컴퓨터에서 열어 주세요. 5년을 조회해도 예상 금액에는 최근 3년 진료만 넣어요.</p>
+      </div>
+      <p class="hint">PDF에 비밀번호가 걸려 있으면 <b>생년월일 8자리</b>예요. <span class="nw">(예: 19650312)</span></p>
     </div>
-    <p class="safe">
-      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 10V8a6 6 0 1 1 12 0v2M5 10h14v11H5z"/></svg>
-      <span>받은 PDF와 비밀번호는 고객님 휴대폰(컴퓨터) 밖으로 나가지 않아요. 김신혁 FP에게도 전달되지 않아요.</span>
-    </p>
+    <p class="help">혼자 받기 어려우세요? <a href="#h-form">받는 방법 안내 신청하기</a></p>
   </div></section>
 
   <!-- 2. 내 기기에서 PDF 열기 -->
@@ -249,7 +345,7 @@ footer a{display:inline-block;min-height:44px;padding:10px 0;color:var(--yel)}
         <input id="file" type="file" accept="application/pdf,.pdf" aria-describedby="file-name">
         <label for="file" class="btn line" id="file-btn">PDF 파일 고르기</label>
       </div>
-      <p class="file-name" id="file-name">건강e음에서 받은 PDF 원본만 읽을 수 있어요.</p>
+      <p class="file-name" id="file-name">심평원 홈페이지나 건강e음 앱에서 받은 PDF 원본만 읽을 수 있어요.</p>
       <div class="field">
         <label for="pw">PDF 비밀번호</label>
         <input id="pw" type="password" inputmode="numeric" placeholder="생년월일 8자리" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="pw-hint">
@@ -275,8 +371,10 @@ footer a{display:inline-block;min-height:44px;padding:10px 0;color:var(--yel)}
     <div class="card" id="res" aria-live="polite"></div>
   </div></section>
 
+  </div>
+
   <!-- 청구 진행 안내 -->
-  <section class="sec" aria-labelledby="h-claim" id="sec-claim" hidden><div class="wrap">
+  <section class="sec white" aria-labelledby="h-claim" id="sec-claim" hidden><div class="wrap">
     <div class="head"><h2 id="h-claim" tabindex="-1">청구 진행 안내 절차</h2>
     <p class="lead">보험금 청구는 가입하신 보험회사에 본인이 직접 해요. 편한 방법을 고르세요.</p></div>
     <div class="card">
@@ -306,9 +404,26 @@ footer a{display:inline-block;min-height:44px;padding:10px 0;color:var(--yel)}
     </div>
   </div></section>
 
-  <!-- 상담 신청 -->
-  <section class="sec" aria-labelledby="h-form"><div class="wrap">
-    <div class="head"><h2 id="h-form">상담 신청</h2>
+  <!-- 자주 묻는 질문 -->
+  <section class="sec white" aria-labelledby="h-faq"><div class="wrap">
+    <h2 id="h-faq" class="big">궁금하실 만한 것</h2>
+    <div class="faq">
+      <details><summary>김신혁 FP가 제 진료 내역을 보나요?</summary><p>아니요. 진료 내역은 고객님 기기 안에서만 열리고, FP에게 전달되지 않아요. 상담을 신청하셔도 마찬가지예요. 만나서 상담할 때도 FP는 진료 자료나 사본을 받지 않고, 저장하지도 않아요.</p></details>
+      <details><summary>여기서 나온 금액을 그대로 받을 수 있나요?</summary><p>확정 금액이 아니에요. 실제 보험금은 가입한 보험 약관에 따라 보험회사가 심사해서 정해요.</p></details>
+      <details><summary>이 페이지에서 바로 청구되나요?</summary><p>아니요. 청구는 고객님이 가입하신 보험회사에 직접 하셔야 해요. 이 페이지는 청구를 대신하지 않아요.</p></details>
+      <details><summary>상담을 신청하면 보험에 가입해야 하나요?</summary><p>아니요. 청구 절차만 물어보셔도 괜찮아요. 보험 점검은 원하실 때만 상담해요.</p></details>
+    </div>
+  </div></section>
+
+  <!-- 담당자 + 상담 신청 -->
+  <section class="sec warm" aria-labelledby="h-form" id="sec-form"><div class="wrap">
+    <div class="fp">
+      <p class="fp-tag">상담하는 사람</p>
+      <p class="fp-name">김신혁 FP</p>
+      <p class="fp-org">메트라이프금융서비스(주) 티에이지점 · 전주</p>
+      <p>청구에 필요한 서류와 순서를 알려 드려요. 보험 점검은 원하시는 분만 상담해요.</p>
+    </div>
+    <div class="head"><h2 id="h-form" class="big">상담 신청</h2>
     <p class="lead">진료 내역과 계산 결과는 받지 않아요. 연락에 필요한 아래 세 가지만 받아요.</p></div>
     <div class="card" id="form-card">
       <form id="form" novalidate style="display:flex;flex-direction:column;gap:20px">
@@ -384,6 +499,7 @@ footer a{display:inline-block;min-height:44px;padding:10px 0;color:var(--yel)}
   <footer><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></footer>
   </div></div>
 </main>
+<div class="dock" id="dock" hidden><a class="btn" id="dock-a" href="#h-get">내 병원비 찾아보기</a></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="claimcalc.js"></script>
@@ -576,6 +692,26 @@ function showGens(){
   $('h-gen').focus();
 }
 
+/* ===== 받는 방법 탭, 아래 고정 버튼 ===== */
+function showWay(phone){
+  $('way-m').hidden = !phone; $('way-p').hidden = phone;
+  $('tab-m').setAttribute('aria-pressed', phone); $('tab-p').setAttribute('aria-pressed', !phone);
+}
+$('tab-m').addEventListener('click', () => showWay(true));
+$('tab-p').addEventListener('click', () => showWay(false));
+showWay(matchMedia('(max-width:767px)').matches);
+// 첫 화면 버튼, 단계 구간, 신청 양식이 화면 가운데에 있을 때는 고정 버튼을 숨긴다
+if ('IntersectionObserver' in window) {
+  const seen = new Set();
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+    const past = $('steps').getBoundingClientRect().bottom < innerHeight / 2;
+    $('dock-a').textContent = past ? '상담 신청' : '내 병원비 찾아보기'; $('dock-a').href = past ? '#h-form' : '#h-get';
+    $('dock').hidden = seen.size > 0;
+  }, {rootMargin: '-45% 0px -45% 0px'});
+  [document.querySelector('.hero'), $('steps'), $('sec-form'), document.querySelector('.deep')].forEach(el => io.observe(el));
+}
+
 /* ===== 결과 ===== */
 function computeResult(genKey){
   const keys = genKey === 'unknown' ? Object.keys(ClaimCalc.GENS) : [genKey];
@@ -640,7 +776,7 @@ const ymdDot = s => String(s || '').replace(/-/g, '.');
 function showResult(genKey){
   const R = computeResult(genKey);
   const big = R.range && R.lo !== R.hi
-    ? `약 ${ex(R.lo)}<span class="unit">원</span> ~ ${ex(R.hi)}<span class="unit">원</span>`
+    ? `<span class="nw">약 ${ex(R.lo)}<span class="unit">원</span></span><br><span class="nw">~ ${ex(R.hi)}<span class="unit">원</span></span>`
     : `약 ${ex(R.hi)}<span class="unit">원</span>`;
   const facts = [];
   facts.push(`최근 3년(${ymdDot(R.cutoff)} 이후) 진료 중 예상 금액이 나온 건: ${R.nOk}건`);
@@ -667,9 +803,12 @@ function showResult(genKey){
     </details>`;
 
   $('res').innerHTML = `
-    <p class="hint">이 결과는 고객님 화면에만 보여요. 김신혁 FP에게 전달되지 않아요.</p>
-    <p class="result-head">청구 가능성이 있는 예상 금액</p>
-    <p class="amount">${big}</p>
+    <div class="res-top">
+      <p class="result-head">청구 가능성이 있는 예상 금액</p>
+      <p class="amount">${big}</p>
+      <p class="only">이 결과는 고객님 화면에만 보여요. 김신혁 FP에게 전달되지 않아요.</p>
+    </div>
+    <p class="already"><b>이미 청구한 진료도 들어 있는 금액이에요.</b> 이 자료로는 청구했는지 알 수 없어요. 보험금을 받은 진료는 빼고 보세요.</p>
     <p class="caveat">확정 금액이 아닙니다. 가입한 보험 약관, 청구 시점, 비급여 진료(이 자료에 없음)에 따라 달라집니다.</p>
     ${R.range ? '<p class="small muted">가입 시기를 모르셔서 모든 경우로 계산한 범위예요.</p>' : '<p class="small muted">고르신 가입 시기 기준으로 계산한 예상 금액이에요.</p>'}
     ${R.range ? '' : `<p class="calc-sum">최근 3년 진료 ${R.nCounted}건에서 낸 돈 <b>${W(R.paidSum)}</b><br>− 공제·자기부담 <b>${W(R.paidSum - R.hi)}</b><br>= 예상 <b>${W(R.hi)}</b><br><small class="muted">아래 '진료 내역 전체 보기'에서 건마다 무엇을 얼마나 뺐는지 볼 수 있어요. 제외된 건과 3년 지난 건은 들어가지 않았어요.</small></p>`}
